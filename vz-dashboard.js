@@ -3319,3 +3319,9 @@ if(CFG){
   if(window.vzHideLoader)vzHideLoader();
 }
 })();
+
+/* Motion: umpan balik tekan untuk tombol dashboard */
+;(function(){if(document.documentElement.getAttribute("data-v")!=="login")return;
+var s=document.createElement("style");
+s.textContent="@media(prefers-reduced-motion:no-preference){#vz-login button{transition:scale .14s cubic-bezier(.16,1,.3,1)}#vz-login button:active:not(:disabled){scale:.96}}";
+document.head.appendChild(s)})();
