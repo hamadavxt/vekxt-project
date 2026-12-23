@@ -3325,3 +3325,38 @@ if(CFG){
 var s=document.createElement("style");
 s.textContent="@media(prefers-reduced-motion:no-preference){#vz-login button{transition:scale .14s cubic-bezier(.16,1,.3,1)}#vz-login button:active:not(:disabled){scale:.96}}";
 document.head.appendChild(s)})();
+
+/* ===== Tema VEKXT ZERO (mengikuti landing page). Hapus blok ini untuk kembali ke tampilan lama. ===== */
+(function(){if(document.documentElement.getAttribute("data-v")!=="login"||document.getElementById("vzTheme"))return;
+var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap";document.head.appendChild(f);
+var R='html[data-v="login"]',V=R+' #vz-login';
+var vars='--surface:#0d0b14;--ink:#f8f8fc;--muted:#9ca0b3;--line:rgba(255,255,255,.09);--mu:#9ca0b3;--ln:rgba(255,255,255,.09);--accent:#8b3dff;--accent-ink:#fff';
+var edge='background:linear-gradient(#0d0b14,#0d0b14) padding-box,linear-gradient(100deg,rgba(139,61,255,.75),rgba(109,40,217,.25) 50%,rgba(184,255,0,.55)) border-box!important;border:1px solid transparent!important';
+var css=[
+R+','+R+' body{background:#050507!important;color:#f8f8fc;color-scheme:dark}',
+R+' body{background-image:radial-gradient(ellipse 55% 42% at 14% 16%,rgba(124,34,255,.16),transparent 65%),radial-gradient(ellipse 50% 38% at 88% 20%,rgba(184,255,0,.08),transparent 62%)!important;background-attachment:fixed!important}',
+V+'{'+vars+';font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#f8f8fc;font-variant-numeric:tabular-nums}',
+V+' .lg-box{'+vars+';background:transparent!important;box-shadow:none!important}',
+V+' .lg-box:not(.wide){'+edge+';border-radius:22px}',
+V+' h1,'+V+' h2,'+V+' h3,'+V+' #dHello,'+V+' #lgTitle{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;color:#f8f8fc!important}',
+V+' .lg-card{'+vars+';'+edge+';border-radius:18px!important;color:#f8f8fc!important;box-shadow:0 16px 40px rgba(0,0,0,.45)!important}',
+V+' .lg-card p,'+V+' .acc-hint{color:#9ca0b3!important}',
+V+' .lg-btn:not(.ghost):not(.pb-long):not(.pb-short){background:linear-gradient(135deg,#7c22ff,#a855f7)!important;color:#fff!important;border:0!important;border-radius:999px!important;font-weight:700;box-shadow:0 0 24px rgba(139,61,255,.4)!important}',
+V+' .lg-btn.ghost{background:rgba(8,10,4,.65)!important;color:#b8ff00!important;border:1.5px solid rgba(184,255,0,.6)!important;border-radius:999px!important}',
+V+' input:not([type=checkbox]):not([type=radio]):not([type=range]),'+V+' select,'+V+' textarea{background:#08070d!important;color:#f8f8fc!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important}',
+V+' input:focus,'+V+' select:focus,'+V+' textarea:focus{border-color:#8b3dff!important;box-shadow:0 0 0 3px rgba(139,61,255,.25)}',
+V+' :focus-visible{outline:2px solid #b8ff00;outline-offset:2px}',
+V+' .lg-tabs{display:flex;gap:6px;background:rgba(13,11,20,.8)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:999px;padding:4px;overflow-x:auto}',
+V+' .lg-tabs button{background:transparent!important;color:#9ca0b3!important;border:0!important;border-radius:999px!important;font-weight:600;white-space:nowrap;box-shadow:none!important}',
+V+' .lg-tabs button[aria-pressed="true"]{background:rgba(124,34,255,.28)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #8b3dff!important}',
+V+' .bar{background:rgba(255,255,255,.08)!important;border-radius:999px;overflow:hidden}',
+V+' .bar i{background:linear-gradient(90deg,#8b3dff,#b8ff00)!important}',
+/* desktop: menu jadi sidebar */
+'@media(min-width:1000px){'+V+' #dBody{display:block!important;position:relative;padding-left:224px;min-height:420px}'
++V+' .lg-tabs.dnav{position:absolute;left:0;top:0;width:200px;flex-direction:column;border-radius:18px;padding:10px;overflow:visible}'
++V+' .lg-tabs.dnav button{width:100%;flex:none;text-align:left!important;padding:11px 14px!important;border-radius:12px!important}}',
+/* terminal trading */
+R+' #vtApp,'+R+' #vzTr,'+R+' #vtApp.fut{--ac:#8b3dff;--ac2:#c084fc;background:#050507!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif}',
+V+' #pTerm .lg-card{--accent:#8b3dff;'+edge+'}'
+].join("");
+var s=document.createElement("style");s.id="vzTheme";s.textContent=css;document.head.appendChild(s)})();
