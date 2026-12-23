@@ -2441,7 +2441,7 @@ function dash(){
   if(view==="lb"&&(lbState==="idle"||((lbState==="ok"||lbState==="err")&&Date.now()-lbAt>60000)))loadLb();
   h+=view==="lb"?viewLb():view==="wd"?viewWd():view==="prof"?viewProf():view==="aff"?viewAff():view==="offers"?viewOffers():view==="billing"?viewBill():view==="cert"?viewCert():dashHome();
   var db=$("dBody"),key=[view,selAcc,accState].join(":"),fresh=key!==animKey;animKey=key;
-  db.innerHTML=h;db.classList.toggle("vz-anim",fresh);if($("pTerm"))pAfter();try{vzShell()}catch(e){console.warn(e)}
+  db.innerHTML=h;db.classList.toggle("vz-anim",fresh);if($("pTerm"))pAfter();try{vzShell()}catch(e){vzErr(e)}
   document.querySelectorAll(".lbtabs button").forEach(function(b){b.onclick=function(){lbTab=b.dataset.lbt;dash()}});
   document.querySelectorAll(".dnav button").forEach(function(b){b.onclick=function(){view=b.dataset.k;if(view==="home"){selAcc=null;selP=null;selV=null}dash()}});
   document.querySelectorAll(".acc:not(.accv)").forEach(function(b){b.onclick=function(){selAcc=+b.dataset.i;calY=null;histN=10;dash()}});
@@ -3331,6 +3331,9 @@ var vzF=null,vzOpen=true,vzBack=null,vzUid="",vzTab="active";
 function vzPanel(on){
   if(!$("vzPanelCss")){var s=document.createElement("style");s.id="vzPanelCss";var P='html.vz-page #vz-login';s.textContent=P+'{display:block!important;position:fixed!important;left:0;right:0;top:68px;bottom:0;z-index:260;overflow:auto;margin:0!important;max-width:none!important;padding:18px 16px 90px!important;background:#050508}'+P+' .dnav,'+P+' #dHello,'+P+' #dEmail,'+P+' #dOut,'+P+' .modesw{display:none!important}'+P+' #dBody{padding-left:0!important;min-height:0!important;max-width:1180px;margin:0 auto!important}@media(min-width:1024px){'+P+'{left:224px}}';document.head.appendChild(s)}
   document.documentElement.classList.toggle("vz-page",!!on&&!!user)}
+function vzErr(e){vzTag("v6 error: "+(e&&e.message||e))}
+function vzTag(x){var b=$("vzVer");if(!b){b=document.createElement("div");b.id="vzVer";b.style.cssText="position:fixed;left:6px;bottom:6px;z-index:2147483000;font:11px sans-serif;background:#000;color:#b8ff00;padding:3px 7px;border-radius:6px;max-width:80%;pointer-events:none";document.body.appendChild(b)}b.textContent=x}
+if(document.body)vzTag("v6");
 function vzShow(on){vzOpen=true;vzPanel(!on);if(vzF)vzF.style.display="block";document.body.style.overflow="hidden"}
 function vzGo(v){var m=vzF&&vzF.contentDocument.querySelector(".top-mode-tab.active");if(m){var k=m.textContent.trim();setMode(k==="Perps"?"perp":k==="Futures"?"fut":"cfd")}view=v;selAcc=null;selP=null;selV=null;vzShow(false);dash();var p=$("vz-login");if(p)p.scrollTop=0}
 function vzMine(w){var m=(w.document.querySelector(".top-mode-tab.active")||{}).textContent||"CFD";m=m.trim();return PERPS.filter(function(a){return m==="Perps"?!a.vt:m==="Futures"?a.vt&&a.fut:a.vt&&!a.fut})}
@@ -3375,7 +3378,7 @@ function vzShell(){
   if(vzF&&vzUid===id){vzFill();return}
   if(vzF){vzF.remove();vzBack.remove()}
   vzUid=id;vzF=document.createElement("iframe");vzF.title="Dashboard";vzF.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:250;background:#050508;visibility:hidden";
-  vzF.onload=vzSetup;vzF.srcdoc=VZHTML;
+  vzF.onload=function(){try{vzSetup()}catch(e){vzF.style.visibility="visible";vzErr(e)}};vzF.srcdoc=VZHTML;
   vzBack=document.createElement("button");vzBack.type="button";vzBack.textContent="‹ Dashboard";vzBack.style.cssText="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:260;padding:11px 18px;border-radius:999px;border:1px solid #a855f7;background:#12091f;color:#fff;font-weight:700;cursor:pointer;display:none";
   vzBack.onclick=function(){vzShow(true);vzFill()};
   document.body.appendChild(vzF);document.body.appendChild(vzBack);vzShow(true);
